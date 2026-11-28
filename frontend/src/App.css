@@ -1,0 +1,964 @@
+/* =========================
+   ログイン画面
+========================= */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #DDE1E6;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 45px 40px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(30, 45, 60, 0.15);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.login-icon {
+  width: 64px;
+  height: 44px;
+  margin: 0 auto 15px;
+  border: 3px solid #4CBFC0;
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: #4CBFC0;
+}
+
+.login-icon::before,
+.login-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: repeating-linear-gradient(
+          to bottom,
+          #4CBFC0 0 4px,
+          transparent 4px 10px
+  );
+}
+
+.login-icon::before {
+  left: 0;
+}
+
+.login-icon::after {
+  right: 0;
+}
+
+.login-icon span {
+  font-size: 24px;
+}
+
+.login-card h1 {
+  color: #243F5A;
+  font-size: 30px;
+  margin: 0 0 20px;
+}
+
+.login-card h2 {
+  color: #243F5A;
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+.login-input-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.login-input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333333;
+  font-weight: 600;
+}
+
+.login-input-group input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #CDD2D8;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.login-input-group input:focus {
+  outline: none;
+  border-color: #4CBFC0;
+  box-shadow: 0 0 0 3px rgba(76, 191, 192, 0.15);
+}
+
+.login-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #4CBFC0;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #36A9AA;
+}
+
+.register-area {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #68727D;
+}
+
+.register-link {
+  border: none;
+  background: none;
+  color: #299FA2;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   動画一覧画面
+========================= */
+
+.video-list {
+  max-width: 1400px;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #DDE1E6;
+  color: #292D32;
+}
+
+/* ヘッダー */
+.video-list header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  gap: 15px;
+}
+
+.video-list header h1 {
+  color: #243F5A;
+  font-size: 32px;
+  margin: 0;
+}
+
+.video-list header .add-video-button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 9px;
+  background: #4CBFC0;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-video-button:hover,
+.logout-button:hover {
+  background: #36A9AA;
+}
+
+/* メインカード */
+.video-list main {
+  background: #FFFFFF;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(30, 45, 60, 0.08);
+}
+
+/* 絞り込み */
+.video-list .filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background: #E9E6E1;
+  border-radius: 10px;
+}
+
+.video-list .filters select {
+  padding: 11px 14px;
+  border: 1px solid #D0CCC5;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #292D32;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.video-list .video-count {
+  margin-left: auto;
+  color: #292D32;
+  font-weight: bold;
+}
+
+/* テーブル */
+.video-list .table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.video-list table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+.video-list th {
+  padding: 16px 14px;
+  background: #243F5A;
+  color: #FFFFFF;
+  text-align: left;
+  font-size: 15px;
+}
+
+.video-list th:first-child {
+  border-radius: 8px 0 0 0;
+}
+
+.video-list th:last-child {
+  border-radius: 0 8px 0 0;
+}
+
+/* 各列の幅 */
+.video-list th:nth-child(1),
+.video-list td:nth-child(1) {
+  width: 32%;
+}
+
+.video-list th:nth-child(2),
+.video-list td:nth-child(2) {
+  width: 23%;
+}
+
+.video-list th:nth-child(3),
+.video-list td:nth-child(3) {
+  width: 9%;
+}
+
+.video-list th:nth-child(4),
+.video-list td:nth-child(4) {
+  width: 14%;
+}
+
+.video-list th:nth-child(5),
+.video-list td:nth-child(5) {
+  width: 12%;
+}
+
+.video-list th:nth-child(6),
+.video-list td:nth-child(6) {
+  width: 10%;
+}
+
+.video-list td {
+  padding: 17px 14px;
+  border-bottom: 1px solid #D9DDE1;
+  color: #292D32;
+  font-size: 15px;
+}
+
+.video-list tbody tr:hover {
+  background: #F5F5F3;
+}
+
+/* 配信サービス */
+.service-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.service-badge {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.service-badge.netflix {
+  background: #F5DADA;
+  color: #702D2D;
+}
+
+.service-badge.amazon {
+  background: #DCE8EF;
+  color: #294A60;
+}
+
+.service-badge.disney {
+  background: #E1DFF0;
+  color: #39375F;
+}
+
+.service-badge.abema {
+  background: #F2E0E5;
+  color: #754052;
+}
+
+.service-badge.tver {
+  background: #E3E8DC;
+  color: #46533B;
+}
+
+/* 視聴状況 */
+.status-badge {
+  display: inline-block;
+  min-width: 85px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status-unwatched {
+  background: #55595D;
+  color: #FFFFFF;
+}
+
+.status-watching {
+  background: #B9BDC1;
+  color: #292D32;
+}
+
+.status-watched {
+  background: #E8EAEC;
+  color: #292D32;
+}
+
+/* 詳細ボタン */
+.detail-button {
+  padding: 16px 40px;
+  border: 1px solid #85898D;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #45494D;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.detail-button:hover {
+  background: #E9E6E1;
+}
+
+/* ページネーション */
+.video-list .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.video-list .pagination button {
+  padding: 9px 20px;
+  border: 1px solid #D0CCC5;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #45494D;
+  cursor: pointer;
+}
+
+.video-list .pagination span {
+  padding: 10px 17px;
+  border-radius: 7px;
+  background: #A9A397;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.video-list .pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ログアウト */
+.video-list footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  padding: 25px;
+}
+
+.logout-button {
+  min-width: 240px;
+  padding: 13px 30px;
+  border: 2px solid #4CBFC0;
+  border-radius: 30px;
+  background: #FFFFFF;
+  color: #299FA2;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .video-list {
+    padding: 15px;
+  }
+
+  .video-list header {
+    flex-wrap: wrap;
+  }
+
+  .video-list header h1 {
+    font-size: 25px;
+  }
+
+  .video-list main {
+    padding: 12px;
+  }
+
+  .video-list .filters {
+    padding: 12px;
+  }
+
+  .video-list .filters select {
+    width: 100%;
+  }
+
+  .video-list .video-count {
+    margin-left: 0;
+  }
+
+  .video-list footer {
+    padding: 15px 0;
+  }
+
+  .logout-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 35px 22px;
+  }
+
+  .login-card h1 {
+    font-size: 25px;
+  }
+}
+
+/* =========================
+   動画詳細画面
+========================= */
+
+.video-detail {
+  max-width: 900px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #DDE1E6;
+  color: #292D32;
+}
+
+/* 見出し */
+.video-detail h2 {
+  margin: 0 0 30px;
+  color: #243F5A;
+  font-size: 30px;
+}
+
+/* 詳細テーブル */
+.video-detail table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(30, 45, 60, 0.08);
+}
+
+.video-detail th,
+.video-detail td {
+  padding: 20px;
+  border-bottom: 2px solid #C5C9CD;
+  text-align: left;
+  font-size: 15px;
+}
+
+/* 項目名 */
+.video-detail th {
+  width: 30%;
+  background: #E9E6E1;
+  color: #45494D;
+  font-weight: bold;
+}
+
+/* 内容 */
+.video-detail td {
+  background: #FFFFFF;
+  color: #292D32;
+  overflow-wrap: anywhere;
+}
+
+/* ボタン配置 */
+.detail-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+/* 共通ボタン */
+.detail-buttons button {
+  min-width: 150px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 編集 */
+.detail-buttons button:first-child {
+  background: #4CBFC0;
+  color: #FFFFFF;
+}
+
+.detail-buttons button:first-child:hover {
+  background: #36A9AA;
+}
+
+/* 一覧に戻る */
+.detail-buttons button:last-child {
+  background: #FFFFFF;
+  border: 1px solid #85898D;
+  color: #292D32;
+}
+
+.detail-buttons button:last-child:hover {
+  background: #E9E6E1;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .video-detail {
+    padding: 20px 15px;
+  }
+
+  .video-detail h2 {
+    font-size: 25px;
+  }
+
+  .video-detail th,
+  .video-detail td {
+    padding: 14px 10px;
+    font-size: 14px;
+  }
+
+  .video-detail th {
+    width: 32%;
+  }
+
+  .detail-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-buttons button {
+    width: 100%;
+  }
+}
+
+/* =========================
+   動画編集画面
+========================= */
+
+.video-edit {
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #DDE1E6;
+  color: #292D32;
+}
+
+.video-edit h2 {
+  margin: 0 0 30px;
+  color: #243F5A;
+  font-size: 30px;
+}
+
+/* 入力フォーム */
+.video-edit > div {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
+  background: #FFFFFF;
+  border-bottom: 1px solid #C5C9CD;
+}
+
+.video-edit > div:first-of-type {
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.video-edit > div:last-of-type {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 35px;
+  padding: 20px;
+  background: transparent;
+  border: none;
+}
+
+/* 項目名 */
+.video-edit > div > label:first-child {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #E9E6E1;
+  font-weight: bold;
+}
+
+/* 入力欄 */
+.video-edit input[type="text"],
+.video-edit input[type="date"],
+.video-edit select,
+.video-edit textarea {
+  width: 100%;
+  max-width: 600px;
+  padding: 12px;
+  border: 1px solid #C5C9CD;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #292D32;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.video-edit textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* サービス選択 */
+.video-edit input[type="checkbox"] {
+  accent-color: #4CBFC0;
+  margin-right: 7px;
+}
+
+.video-edit > div > label:not(:first-child) {
+  padding: 8px;
+}
+
+/* ボタン共通 */
+.video-edit button {
+  min-width: 170px;
+  padding: 14px 25px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 更新 */
+.video-edit button:first-child {
+  background: #4CBFC0;
+  color: #FFFFFF;
+  border: none;
+}
+
+/* キャンセル */
+.video-edit button:nth-child(2) {
+  background: #FFFFFF;
+  color: #292D32;
+  border: 1px solid #85898D;
+}
+
+/* 削除 */
+.video-edit button:last-child {
+  background: #85898D;
+  color: #FFFFFF;
+  border: none;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .video-edit {
+    padding: 20px 15px;
+  }
+
+  .video-edit > div {
+    grid-template-columns: 1fr;
+  }
+
+  .video-edit > div > label:first-child {
+    padding: 12px;
+  }
+
+  .video-edit > div:last-of-type {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .video-edit button {
+    width: 100%;
+  }
+}
+
+/* 配信サービス選択 */
+.video-edit .service-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px 25px;
+  padding: 15px;
+}
+
+.video-edit .service-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.video-edit .service-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #4CBFC0;
+  cursor: pointer;
+}
+
+/* =========================
+   動画登録画面
+========================= */
+
+/* 配信サービス選択 */
+.video-register .service-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px 25px;
+  padding: 15px;
+}
+
+.video-register .service-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.video-register .service-option input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #4CBFC0;
+  cursor: pointer;
+}
+
+.video-register {
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #DDE1E6;
+  color: #292D32;
+}
+
+.video-register h2 {
+  margin: 0 0 30px;
+  color: #243F5A;
+  font-size: 30px;
+}
+
+/* 入力フォーム */
+.video-register > div:not(:last-child) {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
+  background: #FFFFFF;
+  border-bottom: 1px solid #C5C9CD;
+}
+
+.video-register > div:first-of-type {
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+/* 項目名 */
+.video-register > div > label {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #E9E6E1;
+  font-weight: bold;
+}
+
+/* 入力欄 */
+.video-register input[type="text"],
+.video-register input[type="date"],
+.video-register select,
+.video-register textarea {
+  width: calc(100% - 30px);
+  margin: 10px 15px;
+  padding: 12px;
+  border: 1px solid #C5C9CD;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #292D32;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.video-register textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* ボタン配置 */
+.video-register > div:last-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+  margin-top: 40px;
+  padding: 20px;
+  background: transparent;
+}
+
+/* ボタン共通 */
+.video-register button {
+  min-width: 220px;
+  padding: 15px 30px;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 登録 */
+.video-register button:first-child {
+  background: #4CBFC0;
+  color: #FFFFFF;
+  border: none;
+}
+
+.video-register button:first-child:hover {
+  background: #36A9AA;
+}
+
+/* 戻る */
+.video-register button:last-child {
+  background: #FFFFFF;
+  color: #292D32;
+  border: 1px solid #85898D;
+}
+
+.video-register button:last-child:hover {
+  background: #E9E6E1;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .video-register {
+    padding: 20px 15px;
+  }
+
+  .video-register h2 {
+    font-size: 25px;
+  }
+
+  .video-register > div:not(:last-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .video-register > div > label {
+    padding: 12px;
+  }
+
+  .video-register > div:last-child {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .video-register button {
+    width: 100%;
+  }
+}
+
+/* 動画詳細画面のボタン */
+.detail-actions {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.detail-actions button {
+  width: 213px;
+  height: 66px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.detail-edit-button {
+  background: #4DBFC0;
+  border: 1px solid #4DBFC0;
+  color: #FFFFFF;
+}
+
+.detail-edit-button:hover {
+  background: #3DAFB0;
+}
+
+.detail-back-button {
+  background: #FFFFFF;
+  border: 1px solid #85898D;
+  color: #45494D;
+}
+
+.detail-back-button:hover {
+  background: #E9E6E1;
+}
